@@ -1,11 +1,11 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;𝓔𝓽𝓱𝓮𝓻𝓮𝓪𝓵 𝓕𝓲𝓵𝓶 𝓒𝓪𝓹𝓽𝓾𝓻𝓮&lt;/title&gt;
-    &lt;link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&family=Space+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet"&gt;
-    &lt;style&gt;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝓔𝓽𝓱𝓮𝓻𝓮𝓪𝓵 𝓕𝓲𝓵𝓶 𝓒𝓪𝓹𝓽𝓾𝓻𝓮</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&family=Space+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root { --cream: #F5F1E8; --warm-cream: #EDE8D8; --sepia: #C4A574; --dark-sepia: #8B7355; --charcoal: #1A1A1A; --soft-gray: #6B6B6B; --film-black: #0D0D0D; }
         body { font-family: 'Playfair Display', serif; background: linear-gradient(180deg, var(--cream) 0%, var(--warm-cream) 100%); min-height: 100vh; color: var(--charcoal); overflow-x: hidden; position: relative; }
@@ -117,85 +117,316 @@
         @keyframes dreamy-flash { 0% { opacity: 0.9; transform: scale(1); } 30% { opacity: 0.7; transform: scale(1.02); } 60% { opacity: 0.4; transform: scale(1.01); } 100% { opacity: 0; transform: scale(1); } }
         @media (max-width: 600px) { h1::before, h1::after { display: none; } .gallery { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 400px) { .gallery { grid-template-columns: 1fr; } }
-    &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;div class="grain-overlay"&gt;&lt;/div&gt;
-    &lt;div class="flash-overlay" id="flash-overlay"&gt;&lt;/div&gt;
-    &lt;div class="lightbox" id="lightbox"&gt;
-        &lt;div class="lightbox-content"&gt;
-            &lt;div class="lightbox-close" onclick="closeLightbox()"&gt;×&lt;/div&gt;
-            &lt;img id="lightbox-img" src="" alt=""&gt;
-            &lt;div class="lightbox-actions"&gt;
-                &lt;button class="lightbox-btn" onclick="downloadFromLightbox()"&gt;Save&lt;/button&gt;
-                &lt;button class="lightbox-btn" onclick="closeLightbox()"&gt;Close&lt;/button&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;span class="tilde" style="top: 12%; left: 8%; animation-delay: 0s;"&gt;~&lt;/span&gt;
-    &lt;span class="tilde" style="top: 22%; right: 12%; animation-delay: -2s;"&gt;~&lt;/span&gt;
-    &lt;span class="tilde" style="top: 65%; left: 5%; animation-delay: -4s;"&gt;~&lt;/span&gt;
-    &lt;span class="tilde" style="top: 78%; right: 8%; animation-delay: -6s;"&gt;~&lt;/span&gt;
-    &lt;span class="tilde" style="top: 35%; left: 88%; font-size: 1.2rem; animation-delay: -1s;"&gt;~&lt;/span&gt;
-    &lt;span class="tilde" style="bottom: 25%; left: 15%; font-size: 1.4rem; animation-delay: -3s;"&gt;~&lt;/span&gt;
-    &lt;div class="container"&gt;
-        &lt;header&gt;
-            &lt;div class="title-decoration"&gt;Analog Photography&lt;/div&gt;
-            &lt;h1&gt;Ethereal Film&lt;/h1&gt;
-            &lt;p class="subtitle"&gt;capture moments in timeless beauty&lt;/p&gt;
-        &lt;/header&gt;
-        &lt;section class="mode-section"&gt;
-            &lt;h2 class="section-title"&gt;Format&lt;/h2&gt;
-            &lt;div class="mode-grid"&gt;
-                &lt;div class="mode-card active" data-mode="single"&gt;&lt;span class="mode-icon"&gt;[□]&lt;/span&gt;&lt;div class="mode-name"&gt;Single&lt;/div&gt;&lt;div class="mode-desc"&gt;one perfect frame&lt;/div&gt;&lt;/div&gt;
-                &lt;div class="mode-card" data-mode="life4cut-a"&gt;&lt;span class="mode-icon"&gt;[▮▮&lt;br&gt;▮▮]&lt;/span&gt;&lt;div class="mode-name"&gt;4-Cut A&lt;/div&gt;&lt;div class="mode-desc"&gt;four frames vertical&lt;/div&gt;&lt;/div&gt;
-                &lt;div class="mode-card" data-mode="life4cut-b"&gt;&lt;span class="mode-icon"&gt;[▮▮]&lt;br&gt;[▮▮]&lt;/span&gt;&lt;div class="mode-name"&gt;4-Cut B&lt;/div&gt;&lt;div class="mode-desc"&gt;2×2 grid layout&lt;/div&gt;&lt;/div&gt;
-            &lt;/div&gt;
-        &lt;/section&gt;
-        &lt;section class="filter-section"&gt;
-            &lt;h2 class="section-title"&gt;Aesthetic&lt;/h2&gt;
-            &lt;div class="filter-grid"&gt;
-                &lt;button class="filter-btn active" data-style="film"&gt;&lt;span style="font-family: 'Cinzel', serif;"&gt;菲林&lt;/span&gt; — Film&lt;/button&gt;
-                &lt;button class="filter-btn" data-style="dreamy"&gt;&lt;span style="font-family: 'Cinzel', serif;"&gt;梦核&lt;/span&gt; — Dreamcore&lt;/button&gt;
-                &lt;button class="filter-btn" data-style="y2k"&gt;&lt;span style="font-family: 'Cinzel', serif;"&gt;千禧&lt;/span&gt; — Y2K&lt;/button&gt;
-            &lt;/div&gt;
-        &lt;/section&gt;
-        &lt;section class="camera-section"&gt;
-            &lt;div class="camera-container"&gt;
-                &lt;video id="video" autoplay playsinline&gt;&lt;/video&gt;
-                &lt;canvas id="canvas"&gt;&lt;/canvas&gt;
-                &lt;div class="camera-frame"&gt;&lt;/div&gt;
-                &lt;div class="camera-corner top-left"&gt;&lt;/div&gt;&lt;div class="camera-corner top-right"&gt;&lt;/div&gt;&lt;div class="camera-corner bottom-left"&gt;&lt;/div&gt;&lt;div class="camera-corner bottom-right"&gt;&lt;/div&gt;
-                &lt;div class="countdown" id="countdown"&gt;3&lt;/div&gt;
-                &lt;div class="camera-overlay"&gt;&lt;div class="camera-status"&gt;~ Rec ~&lt;/div&gt;&lt;div class="camera-status" id="frames-left"&gt;&lt;/div&gt;&lt;/div&gt;
-            &lt;/div&gt;
-            &lt;div class="controls"&gt;&lt;button class="btn" id="start-camera"&gt;Initialize&lt;/button&gt;&lt;button class="shutter-btn hidden" id="capture-btn"&gt;&lt;/button&gt;&lt;/div&gt;
-        &lt;/section&gt;
-        &lt;section class="gallery-section hidden" id="gallery-section"&gt;
-            &lt;h2 class="section-title"&gt;Memories&lt;/h2&gt;
-            &lt;div class="gallery" id="gallery"&gt;&lt;/div&gt;
-        &lt;/section&gt;
-    &lt;/div&gt;
+    </style>
+</head>
+<body>
+    <div class="grain-overlay"></div>
+    <div class="flash-overlay" id="flash-overlay"></div>
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <div class="lightbox-close" onclick="closeLightbox()">×</div>
+            <img id="lightbox-img" src="" alt="">
+            <div class="lightbox-actions">
+                <button class="lightbox-btn" onclick="downloadFromLightbox()">Save</button>
+                <button class="lightbox-btn" onclick="closeLightbox()">Close</button>
+            </div>
+        </div>
+    </div>
+    <span class="tilde" style="top: 12%; left: 8%; animation-delay: 0s;">~</span>
+    <span class="tilde" style="top: 22%; right: 12%; animation-delay: -2s;">~</span>
+    <span class="tilde" style="top: 65%; left: 5%; animation-delay: -4s;">~</span>
+    <span class="tilde" style="top: 78%; right: 8%; animation-delay: -6s;">~</span>
+    <span class="tilde" style="top: 35%; left: 88%; font-size: 1.2rem; animation-delay: -1s;">~</span>
+    <span class="tilde" style="bottom: 25%; left: 15%; font-size: 1.4rem; animation-delay: -3s;">~</span>
+    <div class="container">
+        <header>
+            <div class="title-decoration">Analog Photography</div>
+            <h1>Ethereal Film</h1>
+            <p class="subtitle">capture moments in timeless beauty</p>
+        </header>
+        <section class="mode-section">
+            <h2 class="section-title">Format</h2>
+            <div class="mode-grid">
+                <div class="mode-card active" data-mode="single"><span class="mode-icon">[□]</span><div class="mode-name">Single</div><div class="mode-desc">one perfect frame</div></div>
+                <div class="mode-card" data-mode="life4cut-a"><span class="mode-icon">[▮▮<br>▮▮]</span><div class="mode-name">4-Cut A</div><div class="mode-desc">four frames vertical</div></div>
+                <div class="mode-card" data-mode="life4cut-b"><span class="mode-icon">[▮▮]<br>[▮▮]</span><div class="mode-name">4-Cut B</div><div class="mode-desc">2×2 grid layout</div></div>
+            </div>
+        </section>
+        <section class="filter-section">
+            <h2 class="section-title">Aesthetic</h2>
+            <div class="filter-grid">
+                <button class="filter-btn active" data-style="film"><span style="font-family: 'Cinzel', serif;">菲林</span> — Film</button>
+                <button class="filter-btn" data-style="dreamy"><span style="font-family: 'Cinzel', serif;">梦核</span> — Dreamcore</button>
+                <button class="filter-btn" data-style="y2k"><span style="font-family: 'Cinzel', serif;">千禧</span> — Y2K</button>
+            </div>
+        </section>
+        <section class="camera-section">
+            <div class="camera-container">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas"></canvas>
+                <div class="camera-frame"></div>
+                <div class="camera-corner top-left"></div><div class="camera-corner top-right"></div><div class="camera-corner bottom-left"></div><div class="camera-corner bottom-right"></div>
+                <div class="countdown" id="countdown">3</div>
+                <div class="camera-overlay"><div class="camera-status">~ Rec ~</div><div class="camera-status" id="frames-left"></div></div>
+            </div>
+            <div class="controls"><button class="btn" id="start-camera">Initialize</button><button class="shutter-btn hidden" id="capture-btn"></button></div>
+        </section>
+        <section class="gallery-section hidden" id="gallery-section">
+            <h2 class="section-title">Memories</h2>
+            <div class="gallery" id="gallery"></div>
+        </section>
+    </div>
+    <script>
+        let currentMode = 'single', currentStyle = 'film', stream = null, isCapturing = false;
+        let life4CutPhotos = [], capturedPhotos = [], currentLightboxIndex = -1;
+        const video = document.getElementById('video'), canvas = document.getElementById('canvas');
+        const countdownEl = document.getElementById('countdown'), flashOverlay = document.getElementById('flash-overlay');
+        const startCameraBtn = document.getElementById('start-camera'), captureBtn = document.getElementById('capture-btn');
+        const framesLeftEl = document.getElementById('frames-left'), gallerySection = document.getElementById('gallery-section');
+        const gallery = document.getElementById('gallery'), lightbox = document.getElementById('lightbox'), lightboxImg = document.getElementById('lightbox-img');
+
+        const styleConfig = {
+            film: { filter: 'sepia(0.4) contrast(0.95) brightness(0.92) saturate(0.7)', name: '菲林' },
+            dreamy: { filter: 'brightness(1.05) saturate(0.85) contrast(0.88) sepia(0.08)', name: '梦核' },
+            y2k: { filter: 'saturate(0.4) contrast(1.15) brightness(1.08)', name: '千禧' }
+        };
+
+        document.querySelectorAll('.mode-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active'); currentMode = card.dataset.mode; resetCapture();
+            });
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active'); currentStyle = btn.dataset.style; applyVideoFilter(currentStyle);
+            });
+        });
+
+        function applyVideoFilter(style) { video.style.filter = styleConfig[style].filter; }
+        applyVideoFilter('film');
+
+        startCameraBtn.addEventListener('click', async () => {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+                video.srcObject = stream; startCameraBtn.classList.add('hidden'); captureBtn.classList.remove('hidden');
+            } catch (err) { alert('Please allow camera access'); }
+        });
+
+        captureBtn.addEventListener('click', startCapture);
+
+        async function startCapture() {
+            if (isCapturing) return; isCapturing = true;
+            const count = currentMode === 'single' ? 1 : 4;
+            for (let i = 0; i < count; i++) {
+                if (currentMode !== 'single') framesLeftEl.textContent = (i + 1) + ' / 4';
+                for (let j = 3; j > 0; j--) {
+                    countdownEl.textContent = j; countdownEl.classList.add('active');
+                    await sleep(1000); countdownEl.classList.remove('active');
+                }
+                flashOverlay.className = 'flash-overlay ' + currentStyle + '-active';
+                setTimeout(() => flashOverlay.className = 'flash-overlay', currentStyle === 'dreamy' ? 800 : 400);
+                captureBtn.style.transform = 'scale(0.9)'; setTimeout(() => captureBtn.style.transform = '', 100);
+                await takePhoto();
+                if (currentMode !== 'single' && i < count - 1) await sleep(1200);
+            }
+            if (currentMode !== 'single') await createLife4Cut();
+            framesLeftEl.textContent = ''; isCapturing = false;
+        }
+
+        async function takePhoto() {
+            canvas.width = video.videoWidth || 640; canvas.height = video.videoHeight || 480;
+            const ctx = canvas.getContext('2d');
+            ctx.filter = styleConfig[currentStyle].filter;
+            ctx.save(); ctx.scale(-1, 1); ctx.drawImage(video, -canvas.width, 0, canvas.width, canvas.height); ctx.restore();
+            applyCanvasEffects(ctx, canvas.width, canvas.height, currentStyle);
+            const filteredImage = canvas.toDataURL('image/jpeg', 0.95);
+            if (currentMode === 'single') {
+                const styledImage = await createStyledImage(filteredImage, currentStyle, 'single');
+                addPhotoToGallery(styledImage, currentStyle, 'single');
+            } else { life4CutPhotos.push(filteredImage); }
+        }
+
+        function applyCanvasEffects(ctx, width, height, style) {
+            if (style === 'film') {
+                const imageData = ctx.getImageData(0, 0, width, height), data = imageData.data;
+                for (let i = 0; i < data.length; i += 4) {
+                    const grain = (Math.random() - 0.5) * 22;
+                    data[i] = Math.min(255, Math.max(0, data[i] + grain));
+                    data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + grain));
+                    data[i + 2] = Math.min(255, Math.max(0, data[i + 2] + grain));
+                }
+                const centerX = width / 2, centerY = height / 2, maxDist = Math.sqrt(centerX * centerX + centerY * centerY);
+                for (let y = 0; y < height; y++) {
+                    for (let x = 0; x < width; x++) {
+                        const i = (y * width + x) * 4, dist = Math.sqrt((x - centerX) ** 2 + (y - centerY) ** 2);
+                        const vignette = 1 - (dist / maxDist) * 0.28;
+                        data[i] *= vignette; data[i + 1] *= vignette; data[i + 2] *= vignette;
+                    }
+                }
+                ctx.putImageData(imageData, 0, 0);
+            } else if (style === 'dreamy') {
+                const imageData = ctx.getImageData(0, 0, width, height), data = imageData.data;
+                for (let i = 0; i < data.length; i += 4) {
+                    const grain = (Math.random() - 0.5) * 15;
+                    data[i] = Math.min(255, Math.max(0, data[i] + grain));
+                    data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + grain));
+                    data[i + 2] = Math.min(255, Math.max(0, data[i + 2] + grain));
+                }
+                ctx.putImageData(imageData, 0, 0);
+                ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(12px)'; ctx.globalAlpha = 0.18;
+                ctx.drawImage(canvas, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+                const sheenGrad = ctx.createLinearGradient(0, 0, width, height);
+                sheenGrad.addColorStop(0, 'rgba(255,255,255,0.15)'); sheenGrad.addColorStop(0.5, 'transparent'); sheenGrad.addColorStop(1, 'rgba(255,230,240,0.1)');
+                ctx.fillStyle = sheenGrad; ctx.fillRect(0, 0, width, height);
+            } else if (style === 'y2k') {
+                const imageData = ctx.getImageData(0, 0, width, height), data = imageData.data;
+                for (let i = 0; i < data.length; i += 4) {
+                    const noise = (Math.random() - 0.5) * 40;
+                    data[i] = Math.min(255, Math.max(0, data[i] + noise));
+                    data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + noise));
+                    data[i + 2] = Math.min(255, Math.max(0, data[i + 2] + noise));
+                }
+                for (let y = 0; y < height; y += 2) {
+                    for (let x = 0; x < width; x++) {
+                        const i = (y * width + x) * 4;
+                        data[i] *= 0.92; data[i + 1] *= 0.92; data[i + 2] *= 0.95;
+                    }
+                }
+                ctx.putImageData(imageData, 0, 0);
+            }
+        }
+
+        async function createStyledImage(imageSrc, style, mode) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    const styledCanvas = document.createElement('canvas'), ctx = styledCanvas.getContext('2d');
+                    let canvasWidth, canvasHeight;
+                    if (style === 'film') { canvasWidth = img.width + 48; canvasHeight = img.height + 60; }
+                    else if (style === 'dreamy') { canvasWidth = img.width + 48; canvasHeight = img.height + 48; }
+                    else if (style === 'y2k') { canvasWidth = img.width + 24; canvasHeight = img.height + 40; }
+                    else { canvasWidth = img.width + 24; canvasHeight = img.height + 24; }
+                    styledCanvas.width = canvasWidth; styledCanvas.height = canvasHeight;
+                    
+                    if (style === 'film') {
+                        ctx.fillStyle = '#0D0D0D'; ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+                        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+                        for (let y = 15; y < canvasHeight - 45; y += 14) { ctx.fillRect(8, y, 8, 6); ctx.fillRect(canvasWidth - 16, y, 8, 6); }
+                        ctx.filter = styleConfig.film.filter; ctx.drawImage(img, 24, 20, img.width, img.height); ctx.filter = 'none';
+                        ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 0.5;
+                        for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(24 + Math.random() * img.width * 0.3, 20 + Math.random() * img.height); ctx.lineTo(24 + img.width * 0.7 + Math.random() * img.width * 0.3, 20 + Math.random() * img.height); ctx.stroke(); }
+                        const leakGrad = ctx.createRadialGradient(40, 40, 0, 40, 40, 80); leakGrad.addColorStop(0, 'rgba(255,200,100,0.12)'); leakGrad.addColorStop(1, 'transparent');
+                        ctx.fillStyle = leakGrad; ctx.fillRect(24, 20, img.width, img.height);
+                        ctx.font = '8px monospace'; ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fillText('KODAK', 30, canvasHeight - 12); ctx.fillText('35mm', canvasWidth - 55, canvasHeight - 12);
+                    } else if (style === 'dreamy') {
+                        const grad = ctx.createLinearGradient(0, 0, canvasWidth, canvasHeight);
+                        grad.addColorStop(0, '#F8E8EC'); grad.addColorStop(0.3, '#EDE8F8'); grad.addColorStop(0.7, '#F5E8F0'); grad.addColorStop(1, '#F0E8F5');
+                        ctx.fillStyle = grad; ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+                        const sheenGrad = ctx.createLinearGradient(0, 0, canvasWidth, canvasHeight);
+                        sheenGrad.addColorStop(0, 'rgba(255,255,255,0.3)'); sheenGrad.addColorStop(0.4, 'transparent'); sheenGrad.addColorStop(0.6, 'transparent'); sheenGrad.addColorStop(1, 'rgba(255,230,240,0.2)');
+                        ctx.fillStyle = sheenGrad; ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+                        ctx.shadowColor = 'rgba(255,182,193,0.4)'; ctx.shadowBlur = 20; ctx.strokeStyle = 'rgba(255,182,193,0.3)'; ctx.lineWidth = 1; ctx.strokeRect(16, 16, canvasWidth - 32, canvasHeight - 32); ctx.shadowBlur = 0;
+                        ctx.filter = styleConfig.dreamy.filter; ctx.drawImage(img, 24, 24, img.width, img.height); ctx.filter = 'none';
+                        ctx.globalAlpha = 0.08; const grainPattern = ctx.createPattern(createGrainCanvas(), 'repeat'); ctx.fillStyle = grainPattern; ctx.fillRect(24, 24, img.width, img.height); ctx.globalAlpha = 1;
+                        const rayGrad = ctx.createLinearGradient(0, 0, 0, canvasHeight); rayGrad.addColorStop(0, 'rgba(255,255,255,0.2)'); rayGrad.addColorStop(0.5, 'rgba(255,230,240,0.1)'); rayGrad.addColorStop(1, 'transparent');
+                        ctx.fillStyle = rayGrad; ctx.globalAlpha = 0.4; for (let x = 40; x < canvasWidth - 40; x += 60) { ctx.fillRect(x, 24, 3, img.height); } ctx.globalAlpha = 1;
+                        ctx.font = '16px serif'; ctx.shadowColor = 'rgba(255,182,193,0.8)'; ctx.shadowBlur = 8; ctx.fillText('🦋', 6, 30); ctx.fillText('🦋', canvasWidth - 26, canvasHeight / 2); ctx.fillText('🦋', 10, canvasHeight - 12); ctx.fillText('🦋', canvasWidth - 30, canvasHeight - 18); ctx.shadowBlur = 0;
+                        ctx.fillStyle = 'white'; ctx.shadowColor = 'rgba(255,200,220,0.9)'; ctx.shadowBlur = 6;
+                        const sparkles = [{x: 18, y: 20}, {x: canvasWidth - 20, y: 50}, {x: 15, y: canvasHeight - 25}, {x: canvasWidth - 25, y: canvasHeight - 35}, {x: canvasWidth / 2, y: 15}];
+                        sparkles.forEach(s => { ctx.beginPath(); ctx.arc(s.x, s.y, 2.5, 0, Math.PI * 2); ctx.fill(); });
+                        ctx.shadowBlur = 0;
+                    } else if (style === 'y2k') {
+                        ctx.fillStyle = '#C0C0C0'; ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+                        const titleGrad = ctx.createLinearGradient(0, 0, canvasWidth, 0); titleGrad.addColorStop(0, '#000080'); titleGrad.addColorStop(1, '#1084d0');
+                        ctx.fillStyle = titleGrad; ctx.fillRect(0, 0, canvasWidth, 18); ctx.font = 'bold 10px Arial'; ctx.fillStyle = 'white'; ctx.fillText('Photo.exe', 6, 13);
+                        ctx.fillStyle = '#C0C0C0'; ctx.fillRect(canvasWidth - 38, 3, 12, 12); ctx.fillRect(canvasWidth - 24, 3, 12, 12); ctx.fillRect(canvasWidth - 10, 3, 12, 12);
+                        ctx.strokeStyle = '#FFFFFF'; ctx.strokeRect(canvasWidth - 37, 4, 10, 10); ctx.strokeRect(canvasWidth - 23, 4, 10, 10); ctx.strokeRect(canvasWidth - 9, 4, 10, 10);
+                        ctx.fillStyle = '#C0C0C0'; ctx.fillRect(2, 18, canvasWidth - 4, canvasHeight - 20);
+                        ctx.strokeStyle = '#808080'; ctx.lineWidth = 1; ctx.strokeRect(11, 25, img.width + 2, img.height + 2);
+                        ctx.filter = styleConfig.y2k.filter; ctx.drawImage(img, 12, 26, img.width, img.height); ctx.filter = 'none';
+                        ctx.font = '10px monospace'; ctx.fillStyle = '#FF0080'; ctx.fillText('♥', 4, 40); ctx.fillText('♥', canvasWidth - 14, canvasHeight / 2 + 10); ctx.fillText('♥', 6, canvasHeight - 15);
+                        ctx.font = '8px Arial'; ctx.fillStyle = '#000080'; ctx.fillText(':-)', canvasWidth - 25, 50); ctx.fillText(';)', 4, canvasHeight - 30);
+                    }
+                    resolve(styledCanvas.toDataURL('image/jpeg', 0.95));
+                }; img.src = imageSrc;
+            });
+        }
+
+        function createGrainCanvas() {
+            const grainCanvas = document.createElement('canvas'); grainCanvas.width = 100; grainCanvas.height = 100;
+            const gctx = grainCanvas.getContext('2d'); const imageData = gctx.createImageData(100, 100);
+            for (let i = 0; i < imageData.data.length; i += 4) {
+                const val = Math.random() * 255; imageData.data[i] = val; imageData.data[i + 1] = val; imageData.data[i + 2] = val; imageData.data[i + 3] = 255;
+            }
+            gctx.putImageData(imageData, 0, 0); return grainCanvas;
+        }
+
+        async function createLife4Cut() {
+            return new Promise((resolve) => {
+                const compositeCanvas = document.createElement('canvas'), ctx = compositeCanvas.getContext('2d');
+                const firstImg = new Image();
+                firstImg.onload = () => {
+                    const aspectRatio = firstImg.height / firstImg.width;
+                    let frameWidth, frameHeight, cols, rows, gap, padding;
+                    if (currentMode === 'life4cut-a') { cols = 1; rows = 4; frameWidth = 280; frameHeight = Math.round(frameWidth * aspectRatio); gap = 12; padding = currentStyle === 'film' ? 30 : currentStyle === 'dreamy' ? 32 : 20; }
+                    else { cols = 2; rows = 2; frameWidth = 160; frameHeight = Math.round(frameWidth * aspectRatio); gap = 10; padding = currentStyle === 'film' ? 25 : currentStyle === 'dreamy' ? 28 : 18; }
+                    const totalWidth = frameWidth * cols + gap * (cols - 1) + padding * 2;
+                    const totalHeight = frameHeight * rows + gap * (rows - 1) + padding * 2 + (currentStyle === 'film' ? 40 : currentStyle === 'y2k' ? 25 : currentStyle === 'dreamy' ? 35 : 15);
+                    compositeCanvas.width = totalWidth; compositeCanvas.height = totalHeight;
+                    
+                    if (currentStyle === 'film') { ctx.fillStyle = '#0D0D0D'; }
+                    else if (currentStyle === 'dreamy') { const grad = ctx.createLinearGradient(0, 0, 0, totalHeight); grad.addColorStop(0, '#F8E8EC'); grad.addColorStop(0.3, '#EDE8F8'); grad.addColorStop(0.7, '#F5E8F0'); grad.addColorStop(1, '#F0E8F5'); ctx.fillStyle = grad; }
+                    else if (currentStyle === 'y2k') { ctx.fillStyle = '#C0C0C0'; }
+                    else { ctx.fillStyle = 'white'; }
+                    ctx.fillRect(0, 0, totalWidth, totalHeight);
+                    
+                    if (currentStyle === 'y2k') { const titleGrad = ctx.createLinearGradient(0, 0, totalWidth, 0); titleGrad.addColorStop(0, '#000080'); titleGrad.addColorStop(1, '#1084d0'); ctx.fillStyle = titleGrad; ctx.fillRect(0, 0, totalWidth, 20); ctx.font = 'bold 11px Arial'; ctx.fillStyle = 'white'; ctx.fillText('Photo Booth.exe', 6, 14); }
+                    if (currentStyle === 'film') { ctx.fillStyle = 'rgba(255,255,255,0.35)'; for (let y = padding; y < totalHeight - 50; y += 14) { ctx.fillRect(8, y, 8, 6); ctx.fillRect(totalWidth - 16, y, 8, 6); } }
+                    if (currentStyle === 'dreamy') { const sheenGrad = ctx.createLinearGradient(0, 0, totalWidth, totalHeight); sheenGrad.addColorStop(0, 'rgba(255,255,255,0.25)'); sheenGrad.addColorStop(0.5, 'transparent'); sheenGrad.addColorStop(1, 'rgba(255,230,240,0.15)'); ctx.fillStyle = sheenGrad; ctx.fillRect(0, 0, totalWidth, totalHeight); }
+                    
+                    let loaded = 0;
+                    life4CutPhotos.forEach((photo, i) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            const col = i % cols, row = Math.floor(i / cols);
+                            const x = padding + col * (frameWidth + gap);
+                            const y = padding + (currentStyle === 'y2k' ? 25 : currentStyle === 'film' ? 20 : currentStyle === 'dreamy' ? 28 : 10) + row * (frameHeight + gap);
+                            ctx.filter = styleConfig[currentStyle].filter; ctx.drawImage(img, x, y, frameWidth, frameHeight); ctx.filter = 'none';
+                            loaded++;
+                            if (loaded === 4) {
+                                if (currentStyle === 'film') { ctx.font = '9px monospace'; ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fillText('4-CUT', padding, totalHeight - 12); ctx.fillText('35mm', totalWidth - padding - 30, totalHeight - 12); }
+                                else if (currentStyle === 'dreamy') { ctx.font = '14px serif'; ctx.shadowColor = 'rgba(255,182,193,0.6)'; ctx.shadowBlur = 6; ctx.fillText('🦋', 8, 25); ctx.fillText('🦋', totalWidth - 22, totalHeight / 2); ctx.fillText('✨', totalWidth / 2, 20); ctx.shadowBlur = 0; }
+                                const finalImage = compositeCanvas.toDataURL('image/jpeg', 0.95); addPhotoToGallery(finalImage, currentStyle, currentMode); resolve();
+                            }
+                        }; img.src = photo;
+                    });
+                }; firstImg.src = life4CutPhotos[0];
+            });
+        }
+
         function addPhotoToGallery(styledImageSrc, style, mode) {
             gallerySection.classList.remove('hidden');
             const index = capturedPhotos.length; capturedPhotos.push(styledImageSrc);
-            const item = document.createElement('div'); item.className = 'photo-item ' + style; item.onclick = () =&gt; openLightbox(index);
+            const item = document.createElement('div'); item.className = 'photo-item ' + style; item.onclick = () => openLightbox(index);
             if (style === 'film') {
                 const scratches = document.createElement('div'); scratches.className = 'film-scratches'; item.appendChild(scratches);
                 const leak = document.createElement('div'); leak.className = 'film-light-leak'; item.appendChild(leak);
-                const markings = document.createElement('div'); markings.className = 'film-markings'; markings.innerHTML = '&lt;span&gt;KODAK&lt;/span&gt;&lt;span&gt;35mm&lt;/span&gt;'; item.appendChild(markings);
+                const markings = document.createElement('div'); markings.className = 'film-markings'; markings.innerHTML = '<span>KODAK</span><span>35mm</span>'; item.appendChild(markings);
             } else if (style === 'dreamy') {
-                ['r1', 'r2', 'r3'].forEach(cls =&gt; { const r = document.createElement('div'); r.className = 'dreamy-light-ray ' + cls; item.appendChild(r); });
-                ['b1', 'b2', 'b3', 'b4'].forEach(cls =&gt; { const b = document.createElement('span'); b.className = 'dreamy-butterfly ' + cls; b.textContent = '🦋'; item.appendChild(b); });
-                ['s1', 's2', 's3', 's4', 's5'].forEach(cls =&gt; { const s = document.createElement('span'); s.className = 'dreamy-sparkle ' + cls; item.appendChild(s); });
-                ['c1', 'c2', 'c3'].forEach(cls =&gt; { const c = document.createElement('div'); c.className = 'dreamy-cloud ' + cls; item.appendChild(c); });
+                ['r1', 'r2', 'r3'].forEach(cls => { const r = document.createElement('div'); r.className = 'dreamy-light-ray ' + cls; item.appendChild(r); });
+                ['b1', 'b2', 'b3', 'b4'].forEach(cls => { const b = document.createElement('span'); b.className = 'dreamy-butterfly ' + cls; b.textContent = '🦋'; item.appendChild(b); });
+                ['s1', 's2', 's3', 's4', 's5'].forEach(cls => { const s = document.createElement('span'); s.className = 'dreamy-sparkle ' + cls; item.appendChild(s); });
+                ['c1', 'c2', 'c3'].forEach(cls => { const c = document.createElement('div'); c.className = 'dreamy-cloud ' + cls; item.appendChild(c); });
                 const grain = document.createElement('div'); grain.className = 'dreamy-grain'; item.appendChild(grain);
             } else if (style === 'y2k') {
-                const titlebar = document.createElement('div'); titlebar.className = 'y2k-titlebar'; titlebar.innerHTML = '&lt;span class="y2k-title"&gt;Photo.exe&lt;/span&gt;&lt;div class="y2k-buttons"&gt;&lt;span class="y2k-btn"&gt;_&lt;/span&gt;&lt;span class="y2k-btn"&gt;□&lt;/span&gt;&lt;span class="y2k-btn"&gt;×&lt;/span&gt;&lt;/div&gt;'; item.appendChild(titlebar);
+                const titlebar = document.createElement('div'); titlebar.className = 'y2k-titlebar'; titlebar.innerHTML = '<span class="y2k-title">Photo.exe</span><div class="y2k-buttons"><span class="y2k-btn">_</span><span class="y2k-btn">□</span><span class="y2k-btn">×</span></div>'; item.appendChild(titlebar);
                 const content = document.createElement('div'); content.className = 'y2k-content';
-                ['h1', 'h2', 'h3'].forEach(cls =&gt; { const h = document.createElement('span'); h.className = 'y2k-pixel-heart ' + cls; h.textContent = '♥'; content.appendChild(h); });
-                ['i1', 'i2'].forEach(cls =&gt; { const ic = document.createElement('div'); ic.className = 'y2k-icon ' + cls; ic.textContent = '▼'; content.appendChild(ic); });
-                ['e1', 'e2'].forEach(cls =&gt; { const e = document.createElement('span'); e.className = 'y2k-emoticon ' + cls; e.textContent = cls === 'e1' ? ':-)' : ';-)'; content.appendChild(e); });
+                ['h1', 'h2', 'h3'].forEach(cls => { const h = document.createElement('span'); h.className = 'y2k-pixel-heart ' + cls; h.textContent = '♥'; content.appendChild(h); });
+                ['i1', 'i2'].forEach(cls => { const ic = document.createElement('div'); ic.className = 'y2k-icon ' + cls; ic.textContent = '▼'; content.appendChild(ic); });
+                ['e1', 'e2'].forEach(cls => { const e = document.createElement('span'); e.className = 'y2k-emoticon ' + cls; e.textContent = cls === 'e1' ? ':-)' : ';-)'; content.appendChild(e); });
                 const img = document.createElement('img'); img.src = styledImageSrc; content.appendChild(img); item.appendChild(content);
             }
             if (style !== 'y2k') { const img = document.createElement('img'); img.src = styledImageSrc; item.appendChild(img); }
@@ -204,10 +435,10 @@
 
         function openLightbox(index) { currentLightboxIndex = index; lightboxImg.src = capturedPhotos[index]; lightbox.classList.add('active'); }
         function closeLightbox() { lightbox.classList.remove('active'); currentLightboxIndex = -1; }
-        function downloadFromLightbox() { if (currentLightboxIndex &gt;= 0) { const link = document.createElement('a'); link.download = 'ethereal-' + Date.now() + '.jpg'; link.href = capturedPhotos[currentLightboxIndex]; link.click(); } }
-        lightbox.addEventListener('click', (e) =&gt; { if (e.target === lightbox) closeLightbox(); });
+        function downloadFromLightbox() { if (currentLightboxIndex >= 0) { const link = document.createElement('a'); link.download = 'ethereal-' + Date.now() + '.jpg'; link.href = capturedPhotos[currentLightboxIndex]; link.click(); } }
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
         function resetCapture() { life4CutPhotos = []; framesLeftEl.textContent = ''; }
-        function sleep(ms) { return new Promise(resolve =&gt; setTimeout(resolve, ms)); }
-    &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+        function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+    </script>
+</body>
+</html>
